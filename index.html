@@ -108,23 +108,55 @@
   </div>
 </section>
 
+<!-- Service, Teaching (and Education) share one pattern: a role in bold, then one line
+     per item with its date. To add an entry, add an <li> under the matching role (newest
+     first); for a new role, copy a whole <div class="role"> block. A course taught again
+     can list several terms on one line, e.g. "Fall 2026, Spring 2027". Keep the &nbsp; before
+     each date so it never starts a line on its own. -->
 <div class="pair">
   <section id="service">
     <h2>Service</h2>
-    <p class="entry"><b>Program committee</b><br><span>AISec 2026, with ACM CCS</span></p>
-    <p class="entry"><b>External reviewer</b><br><span>IEEE S&amp;P 2027 · NDSS 2027</span></p>
+    <div class="roles">
+      <div class="role">
+        <h3>Program committee</h3>
+        <ul>
+          <li>AISec, with ACM CCS&nbsp;<span class="when">2026</span></li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>External reviewer</h3>
+        <ul>
+          <li>IEEE S&amp;P&nbsp;<span class="when">2027</span></li>
+          <li>NDSS&nbsp;<span class="when">2027</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section id="teaching">
     <h2>Teaching</h2>
-    <p class="entry"><b>Machine Programming</b><br><span>Teaching assistant · Fall 2026</span></p>
-    <p class="entry"><b>Introduction to Cryptography</b><br><span>Course assistant · Fall 2025</span></p>
+    <div class="roles">
+      <div class="role">
+        <h3>Teaching assistant</h3>
+        <ul>
+          <li>Machine Programming&nbsp;<span class="when">Fall 2026</span></li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Course assistant</h3>
+        <ul>
+          <li>Introduction to Cryptography&nbsp;<span class="when">Fall 2025</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
   <!-- Education (hidden for now)
   <section id="education">
     <h2>Education</h2>
-    <p class="entry"><b>Ph.D. in Computer Science</b><br><span>Johns Hopkins University · 2026 –</span></p>
-    <p class="entry"><b>M.S. in Security Informatics</b><br><span>Johns Hopkins University · 2024 – 2025</span></p>
-    <p class="entry"><b>B.S. in Software Engineering</b><br><span>Xi'an Jiaotong University · 2020 – 2024</span></p>
+    <div class="roles">
+      <div class="role"><h3>Ph.D. in Computer Science</h3><ul><li>Johns Hopkins University&nbsp;<span class="when">2026 –</span></li></ul></div>
+      <div class="role"><h3>M.S. in Security Informatics</h3><ul><li>Johns Hopkins University&nbsp;<span class="when">2024 – 2025</span></li></ul></div>
+      <div class="role"><h3>B.S. in Software Engineering</h3><ul><li>Xi'an Jiaotong University&nbsp;<span class="when">2020 – 2024</span></li></ul></div>
+    </div>
   </section>
   -->
 </div>

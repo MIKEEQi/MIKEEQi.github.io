@@ -165,9 +165,12 @@ h2 {
 .pair { display: flex; flex-wrap: wrap; gap: 32px 48px; }
 .pair section { flex: 1 1 240px; min-width: 0; gap: 12px; }
 .pair h2 { font-size: 24px; }
-.entry { font-size: 16.5px; line-height: 1.5; }
-.entry b { font-weight: 600; }
-.entry span { color: var(--ink-2); }
+/* Role groups: a bold role, then one line per item with a muted date */
+.roles { display: flex; flex-direction: column; gap: 12px; }
+.role h3 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.5; }
+.role ul { margin: 0; padding: 0; list-style: none; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+.role .when { color: var(--muted); white-space: nowrap; }
+.role .when::before { content: "· "; }
 
 /* ---- Footer ------------------------------------------------------------ */
 .footer { font-size: 15px; color: var(--muted); }
