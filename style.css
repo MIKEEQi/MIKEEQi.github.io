@@ -4,7 +4,7 @@
    and the red scarf. Light only, whatever the visitor's system theme. */
 :root {
   --bg: #fcf8f2;      /* warm off-white, a hint of the leaves */
-  --panel: #f3e8d8;   /* profile panel: a deeper leaf tint */
+  --panel: #f8f1e7;   /* profile panel: a faint leaf tint, just off the background */
   --ink: #2a1d17;     /* deep brown */
   --ink-2: #55443a;   /* secondary text: authors, subtitle */
   --muted: #7a6650;   /* venues, dates, footer */
@@ -92,17 +92,20 @@ h2 {
 }
 .subtitle { margin-top: 8px; font-size: 17px; font-style: italic; color: var(--ink-2); line-height: 1.45; }
 
-.links { display: flex; flex-direction: column; font-size: 16px; }
+/* Contact and profile links as a row of icons */
+.links { display: flex; flex-wrap: wrap; gap: 4px; margin: -6px 0 -6px -11px; }
 .links a {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-top: 1px solid var(--rule);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--ink-2);
   text-decoration: none;
 }
-.links a:last-of-type { border-bottom: 1px solid var(--rule); }
-.links a span { color: var(--muted); }
-.links a:hover span, .links a:focus-visible span { color: var(--accent); }
+.links a:hover, .links a:focus-visible { color: var(--accent); background: rgba(163, 54, 31, 0.07); }
+.icon { display: block; width: 22px; height: 22px; }
 
 /* ---- Content ----------------------------------------------------------- */
 .content {
@@ -171,31 +174,36 @@ h2 {
 
 /* ---- Narrow screens: the panel becomes a compact card on top ----------- */
 @media (max-width: 899px) {
-  .layout { flex-direction: column; gap: 40px; padding: 28px 20px 40px; }
+  .layout { flex-direction: column; gap: 32px; padding: 24px 20px 40px; }
+  /* Compact card: photo on the left spanning two rows; name and subtitle,
+     then the icons, stacked in the right column. */
   .profile {
     position: static;
     flex: none;
     width: 100%;
     display: grid;
     grid-template-columns: 112px 1fr;
+    grid-template-rows: auto auto;
     align-items: center;
-    gap: 16px 20px;
-    padding: 20px;
+    gap: 2px 18px;
+    padding: 16px;
+    border-radius: 18px;
   }
-  .portrait { border-radius: 14px; }
-  .profile h1 { font-size: 34px; }
-  .subtitle { font-size: 16px; }
-  .links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
-  .links a { border: 0; padding: 4px 0; gap: 4px; justify-content: flex-start; }
-  .links a:last-of-type { border: 0; }
+  .portrait { grid-row: 1 / span 2; border-radius: 12px; }
+  .profile-name { align-self: end; }
+  .profile h1 { font-size: 32px; }
+  .subtitle { margin-top: 4px; font-size: 15.5px; line-height: 1.4; }
+  .links { grid-column: 2; grid-row: 2; align-self: start; gap: 0; margin: 0 0 -10px -11px; }
+  .links a { width: 42px; height: 42px; }
   .content { gap: 40px; padding-top: 0; }
   .lead { font-size: 21px; }
 }
 
 @media (max-width: 560px) {
   body { font-size: 17px; }
-  .profile { grid-template-columns: 96px 1fr; }
-  .profile h1 { font-size: 30px; }
+  .profile { grid-template-columns: 96px 1fr; column-gap: 14px; padding: 14px; }
+  .profile h1 { font-size: 28px; }
+  .icon { width: 20px; height: 20px; }
   h2 { font-size: 24px; }
   .pub { gap: 14px; }
   .pub-thumb { width: 96px; height: 64px; }
